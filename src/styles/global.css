@@ -1,0 +1,237 @@
+/* ─── reset & base ─────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+html,
+body {
+  overflow: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  font-style: normal;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-style: normal;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+textarea {
+  font-family: var(--font-body);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--rule-heavy) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── primitives ───────────────────────────────────────────────── */
+
+.hallmark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  min-height: 36px;
+  border: var(--rule) solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: var(--radius-2);
+  white-space: nowrap;
+  transition: transform var(--dur-instant) var(--ease-out),
+    background var(--dur-instant) var(--ease-out),
+    box-shadow var(--dur-instant) var(--ease-out);
+  cursor: pointer;
+}
+
+.hallmark-button:hover {
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-1);
+  transform: translate(-1px, -1px);
+}
+
+.hallmark-button:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.hallmark-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.hallmark-button--primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.hallmark-button--primary:hover {
+  background: var(--color-ink-2);
+  box-shadow: var(--shadow-1);
+}
+
+.hallmark-button--accent {
+  background: var(--color-accent);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.hallmark-button--accent:hover {
+  background: var(--color-accent-deep);
+  box-shadow: var(--shadow-accent);
+}
+
+.hallmark-button--ghost {
+  border-color: transparent;
+}
+
+.hallmark-button--ghost:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-hairline);
+  box-shadow: none;
+  transform: none;
+}
+
+.hallmark-button--icon {
+  min-width: 36px;
+  padding: var(--space-2);
+}
+
+.hallmark-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule) solid var(--color-ink);
+  border-radius: var(--radius-2);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.hallmark-input:hover {
+  border-color: var(--color-ink-2);
+}
+
+.hallmark-input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--rule-heavy) var(--color-accent-soft);
+}
+
+.hallmark-input::placeholder {
+  color: var(--color-ink-3);
+}
+
+.hallmark-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-2);
+}
+
+.hallmark-card {
+  background: var(--color-paper);
+  border: var(--rule-heavy) solid var(--color-ink);
+  border-radius: var(--radius-3);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-2);
+}
+
+.hallmark-kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 2px 6px;
+  background: var(--color-paper-2);
+  border: var(--rule-thin) solid var(--color-hairline-strong);
+  border-radius: var(--radius-1);
+  color: var(--color-ink-2);
+}

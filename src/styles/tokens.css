@@ -1,0 +1,115 @@
+/* Hallmark · macrostructure: App Workbench · tone: brutalist-soft
+ * theme: custom (vibe: "brutalist-soft" · paper oklch(96% 0.012 80) · accent oklch(62% 0.16 35) terracotta · Bricolage Grotesque + Inter + JetBrains Mono)
+ * pre-emit self-critique: P5 H5 E5 S4 R5 V5
+ */
+
+:root {
+  /* ── paper (warm cream) ─────────────────────────── */
+  --color-paper: oklch(96% 0.012 80);
+  --color-paper-2: oklch(92% 0.015 80);
+  --color-paper-3: oklch(85% 0.02 80);
+  --color-paper-4: oklch(78% 0.025 75);
+
+  /* ── ink (warm dark) ────────────────────────────── */
+  --color-ink: oklch(22% 0.015 60);
+  --color-ink-2: oklch(45% 0.02 60);
+  --color-ink-3: oklch(65% 0.02 60);
+  --color-ink-4: oklch(35% 0.02 60);
+  --color-ink-5: oklch(50% 0.02 60);
+
+  /* ── accent (terracotta) ────────────────────────── */
+  --color-accent: oklch(62% 0.16 35);
+  --color-accent-2: oklch(72% 0.13 35);
+  --color-accent-deep: oklch(50% 0.18 35);
+  --color-accent-soft: oklch(94% 0.04 35);
+
+  /* ── secondary accents ─────────────────────────── */
+  --color-highlight: oklch(88% 0.13 95);
+  --color-highlight-deep: oklch(78% 0.16 95);
+  --color-sage: oklch(58% 0.08 165);
+  --color-sage-soft: oklch(92% 0.04 165);
+  --color-clay: oklch(70% 0.06 25);
+
+  /* ── functional ─────────────────────────────────── */
+  --color-focus: var(--color-accent);
+  --color-hairline: oklch(85% 0.015 80);
+  --color-hairline-strong: oklch(70% 0.02 60);
+  --color-error: oklch(58% 0.18 25);
+  --color-error-soft: oklch(94% 0.04 25);
+  --color-error-softer: oklch(94% 0.06 25);
+  --color-sage-glow: oklch(58% 0.08 165 / 0.25);
+  --color-backdrop: oklch(22% 0.015 60 / 0.55);
+  --color-lasso: oklch(62% 0.16 35);
+  --color-grid: oklch(89% 0.012 80);
+
+  /* ── typography ─────────────────────────────────── */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-display: 56px;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* ── spacing (4pt) ──────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 48px;
+  --space-12: 64px;
+  --space-16: 96px;
+
+  /* ── radii (brutalist-soft: subtle) ─────────────── */
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-pill: 999px;
+
+  /* ── rules ──────────────────────────────────────── */
+  --rule-thin: 1px;
+  --rule: 2px;
+  --rule-heavy: 3px;
+  --rule-xheavy: 4px;
+
+  /* ── easings & durations ────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --dur-instant: 80ms;
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 400ms;
+
+  /* ── shadows (brutalist: hard, no blur) ─────────── */
+  --shadow-1: 2px 2px 0 var(--color-ink);
+  --shadow-2: 4px 4px 0 var(--color-ink);
+  --shadow-accent: 4px 4px 0 var(--color-accent);
+  --shadow-soft: 0 1px 2px oklch(22% 0.015 60 / 0.08);
+
+  /* ── layout ─────────────────────────────────────── */
+  --top-bar-h: 56px;
+  --tool-rail-w: 64px;
+  --chat-w: 420px;
+  --canvas-grid: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* keep light theme — brutalist cream holds up better in any lighting */
+}
